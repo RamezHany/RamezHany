@@ -113,7 +113,7 @@ A project I follow with real interest — I contribute to it and take part in it
 <td align="center"><b>Servers &amp; Networking</b></td>
 </tr>
 <tr>
-<td align="center"><img src="https://skillicons.dev/icons?i=aws,azure,gcp,docker,netlify,vercel,git,github,linux&perline=9&theme=dark" alt="Cloud and DevOps" width="295"/></td>
+<td align="center"><img src="https://skillicons.dev/icons?i=aws,azure,gcp,docker,netlify,vercel,git,github,linux&perline=9&theme=dark" alt="Cloud and DevOps" width="295"/><br/><img src="assets/dokploy-lockup.svg" height="29" alt="Dokploy"/> &nbsp; <img src="assets/coolify-lockup.svg" height="29" alt="Coolify"/><br/><img src="assets/contabo.svg" height="20" alt="Contabo"/> &nbsp; <img src="assets/hetzner-lockup.svg" height="27" alt="Hetzner"/> &nbsp; <img src="assets/hostinger-lockup.svg" height="27" alt="Hostinger"/></td>
 <td align="center"><img src="https://img.shields.io/badge/Nginx-009639?style=flat&logo=nginx&logoColor=white" alt="Nginx"/> <img src="https://img.shields.io/badge/Traefik-24A1C1?style=flat&logo=traefikproxy&logoColor=white" alt="Traefik"/> <img src="https://img.shields.io/badge/MikroTik-293239?style=flat&logo=mikrotik&logoColor=white" alt="MikroTik"/></td>
 </tr>
 <tr>
@@ -131,14 +131,6 @@ A project I follow with real interest — I contribute to it and take part in it
 <tr>
 <td align="center"><img src="https://img.shields.io/badge/React_Native-20232A?style=flat&logo=react&logoColor=61DAFB" alt="React Native"/> <img src="https://img.shields.io/badge/Capacitor-119EFF?style=flat&logo=capacitor&logoColor=white" alt="Capacitor"/><br/><img src="https://img.shields.io/badge/PWA-5A0FC8?style=flat&logo=pwa&logoColor=white" alt="PWA"/></td>
 <td align="center"><img src="https://img.shields.io/badge/Claude-D97757?style=flat&logo=claude&logoColor=white" alt="Claude"/> <img src="https://img.shields.io/badge/Claude%20Code-000000?style=flat&logo=claude&logoColor=white" alt="Claude Code"/> <img src="https://img.shields.io/badge/Cursor-000000?style=flat&logo=cursor&logoColor=white" alt="Cursor"/><br/><img src="https://img.shields.io/badge/Antigravity-4285F4?style=flat" alt="Antigravity (Google)"/> <img src="https://img.shields.io/badge/OpenCode-111111?style=flat" alt="OpenCode"/><br/><img src="https://img.shields.io/badge/Ollama-000000?style=flat&logo=ollama&logoColor=white" alt="Ollama"/> <img src="https://img.shields.io/badge/LM%20Studio-6366F1?style=flat&logo=lmstudio&logoColor=white" alt="LM Studio"/></td>
-</tr>
-<tr>
-<td align="center"><b>Deployment Platforms</b></td>
-<td align="center"><b>VPS &amp; Hosting</b></td>
-</tr>
-<tr>
-<td align="center"><img src="assets/dokploy-lockup.svg" height="29" alt="Dokploy"/> &nbsp; <img src="assets/coolify-lockup.svg" height="29" alt="Coolify"/></td>
-<td align="center"><img src="assets/contabo.svg" height="20" alt="Contabo"/><br/><img src="assets/hetzner-lockup.svg" height="27" alt="Hetzner"/> &nbsp; <img src="assets/hostinger-lockup.svg" height="27" alt="Hostinger"/></td>
 </tr>
 </table>
 
