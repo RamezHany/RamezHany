@@ -97,23 +97,23 @@ A project I follow with real interest — I contribute to it and take part in it
 <td align="center"><b>Backend</b></td>
 </tr>
 <tr>
-<td align="center"><img src="https://skillicons.dev/icons?i=react,nextjs,ts,js,tailwind,threejs,blender&perline=7&theme=dark" alt="Frontend and 3D" width="300"/></td>
-<td align="center"><img src="https://skillicons.dev/icons?i=nodejs,express,nestjs,php,laravel,python,django,fastapi&perline=8&theme=dark" alt="Backend" width="345"/></td>
+<td align="center"><img src="https://skillicons.dev/icons?i=react,nextjs,ts,js,tailwind,threejs,blender&perline=7&theme=dark" alt="Frontend and 3D" width="225"/></td>
+<td align="center"><img src="https://skillicons.dev/icons?i=nodejs,express,nestjs,php,laravel,python,django,fastapi&perline=8&theme=dark" alt="Backend" width="260"/></td>
 </tr>
 <tr>
 <td align="center"><b>Systems Programming</b></td>
 <td align="center"><b>Data</b></td>
 </tr>
 <tr>
-<td align="center"><img src="https://skillicons.dev/icons?i=cpp,rust,go&perline=3&theme=dark" alt="Systems programming" width="130"/></td>
-<td align="center"><img src="https://skillicons.dev/icons?i=postgres,mongodb,sqlite,mysql,supabase&perline=5&theme=dark" alt="Databases" width="215"/></td>
+<td align="center"><img src="https://skillicons.dev/icons?i=cpp,rust,go&perline=3&theme=dark" alt="Systems programming" width="100"/></td>
+<td align="center"><img src="https://skillicons.dev/icons?i=postgres,mongodb,sqlite,mysql,supabase&perline=5&theme=dark" alt="Databases" width="160"/></td>
 </tr>
 <tr>
 <td align="center"><b>Cloud &amp; DevOps</b></td>
 <td align="center"><b>Servers &amp; Networking</b></td>
 </tr>
 <tr>
-<td align="center"><img src="https://skillicons.dev/icons?i=aws,azure,gcp,docker,netlify,vercel,git,github,linux&perline=9&theme=dark" alt="Cloud and DevOps" width="390"/></td>
+<td align="center"><img src="https://skillicons.dev/icons?i=aws,azure,gcp,docker,netlify,vercel,git,github,linux&perline=9&theme=dark" alt="Cloud and DevOps" width="295"/></td>
 <td align="center"><img src="https://img.shields.io/badge/Nginx-009639?style=flat&logo=nginx&logoColor=white" alt="Nginx"/> <img src="https://img.shields.io/badge/Traefik-24A1C1?style=flat&logo=traefikproxy&logoColor=white" alt="Traefik"/> <img src="https://img.shields.io/badge/MikroTik-293239?style=flat&logo=mikrotik&logoColor=white" alt="MikroTik"/></td>
 </tr>
 <tr>
@@ -121,7 +121,7 @@ A project I follow with real interest — I contribute to it and take part in it
 <td align="center"><b>Libraries &amp; APIs</b></td>
 </tr>
 <tr>
-<td align="center"><img src="https://skillicons.dev/icons?i=vscode,visualstudio,figma&perline=3&theme=dark" alt="Editors and design tools" width="130"/> <img src="assets/obsidian.svg" height="44" alt="Obsidian"/></td>
+<td align="center"><img src="https://skillicons.dev/icons?i=vscode,visualstudio,figma&perline=3&theme=dark" alt="Editors and design tools" width="100"/> <img src="assets/obsidian.svg" height="33" alt="Obsidian"/></td>
 <td align="center"><img src="https://img.shields.io/badge/GSAP-88CE02?style=flat&logo=gsap&logoColor=black" alt="GSAP"/> <img src="https://img.shields.io/badge/Zod-3068B7?style=flat&logo=zod&logoColor=white" alt="Zod"/> <img src="https://img.shields.io/badge/Formik-172B4D?style=flat" alt="Formik"/> <img src="https://img.shields.io/badge/SWR-000000?style=flat" alt="SWR"/><br/><img src="https://img.shields.io/badge/React%20Bits-7C3AED?style=flat" alt="React Bits"/> <img src="https://img.shields.io/badge/Payload_CMS-000000?style=flat&logo=payloadcms" alt="Payload CMS"/> <img src="https://img.shields.io/badge/Google%20Sheets%20API-34A853?style=flat&logo=googlesheets&logoColor=white" alt="Google Sheets API"/><br/><img src="https://img.shields.io/badge/Google%20Docs%20API-4285F4?style=flat&logo=googledocs&logoColor=white" alt="Google Docs API"/> <img src="https://img.shields.io/badge/Google%20Drive%20API-F9AB00?style=flat&logo=googledrive&logoColor=white" alt="Google Drive API"/></td>
 </tr>
 <tr>
@@ -137,8 +137,8 @@ A project I follow with real interest — I contribute to it and take part in it
 <td align="center"><b>VPS &amp; Hosting</b></td>
 </tr>
 <tr>
-<td align="center"><img src="assets/dokploy-lockup.svg" height="38" alt="Dokploy"/> &nbsp; <img src="assets/coolify-lockup.svg" height="38" alt="Coolify"/></td>
-<td align="center"><img src="assets/contabo.svg" height="26" alt="Contabo"/><br/><img src="assets/hetzner-lockup.svg" height="36" alt="Hetzner"/> &nbsp; <img src="assets/hostinger-lockup.svg" height="36" alt="Hostinger"/></td>
+<td align="center"><img src="assets/dokploy-lockup.svg" height="29" alt="Dokploy"/> &nbsp; <img src="assets/coolify-lockup.svg" height="29" alt="Coolify"/></td>
+<td align="center"><img src="assets/contabo.svg" height="20" alt="Contabo"/><br/><img src="assets/hetzner-lockup.svg" height="27" alt="Hetzner"/> &nbsp; <img src="assets/hostinger-lockup.svg" height="27" alt="Hostinger"/></td>
 </tr>
 </table>
 
