@@ -79,14 +79,6 @@ A project I follow with real interest — I contribute to it and take part in it
 </tr>
 </table>
 
-## Arsenal
-
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,php,laravel,nodejs,supabase,postgres,docker,git,github&perline=12&theme=dark" alt="The stack I ship with" width="390"/> <img src="https://img.shields.io/badge/Payload_CMS-000000?style=flat&logo=payloadcms" alt="Payload CMS" height="48"/>
-
-</div>
-
 ## Let's Connect
 
 Building a product, a platform, or a personal brand that sells? Let's talk.
