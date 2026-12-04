@@ -30,3 +30,30 @@ jobs:
             git commit -m "chore: refresh README stats cards"
             git push
           fi
+
+      - name: Check out ramezhany.github.io
+        uses: actions/checkout@v4
+        with:
+          repository: RamezHany/ramezhany.github.io
+          ssh-key: ${{ secrets.SYNC_PAGES_DEPLOY_KEY }}
+          path: pages
+
+      - name: Copy refreshed stats into ramezhany.github.io
+        run: |
+          cp assets/stats.svg pages/assets/stats.svg
+          cp assets/langs.svg pages/assets/langs.svg
+          cp README.md pages/README.md
+
+      - name: Push stats to ramezhany.github.io if different
+        working-directory: pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/stats.svg assets/langs.svg README.md
+          if git diff --cached --quiet; then
+            echo "ramezhany.github.io already has these stats."
+            exit 0
+          fi
+          git commit -m "chore: refresh README stats cards"
+          git pull --rebase origin main
+          git push origin HEAD:main

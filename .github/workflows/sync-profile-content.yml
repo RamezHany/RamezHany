@@ -1,0 +1,53 @@
+name: Sync profile content
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - README.md
+      - assets/**
+      - google45b6d27c6a3e46fa.html
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-profile-content
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this repo
+        uses: actions/checkout@v4
+        with:
+          path: source
+
+      - name: Check out the other profile repo
+        uses: actions/checkout@v4
+        with:
+          repository: RamezHany/ramezhany.github.io
+          ssh-key: ${{ secrets.SYNC_PAGES_DEPLOY_KEY }}
+          path: target
+
+      - name: Copy shared profile files
+        run: |
+          rsync -a --delete source/assets/ target/assets/
+          cp source/README.md target/README.md
+          cp source/google45b6d27c6a3e46fa.html target/google45b6d27c6a3e46fa.html
+
+      - name: Push if the other repo differs
+        working-directory: target
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A README.md assets google45b6d27c6a3e46fa.html
+          if git diff --cached --quiet; then
+            echo "Already in sync."
+            exit 0
+          fi
+          git commit -m "chore: sync profile content from RamezHany/RamezHany"
+          git pull --rebase origin main
+          git push origin HEAD:main
