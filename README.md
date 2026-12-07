@@ -67,13 +67,13 @@ A project I follow with real interest — I contribute to it and take part in it
 </tr>
 <tr>
 <td>2</td>
-<td><b>Markdown Editor + Viewer + Mini Model ([RMD](https://github.com/RamezHany/RMD))</b></td>
+<td><b>Markdown Editor + Viewer + Mini Model (<a href="https://github.com/RamezHany/RMD">RMD</a>)</b></td>
 <td>One project: a cross-platform Markdown editor and viewer with a built-in mini model trained on Markdown that assists with design</td>
 <td>🚀 v0.2.2 released — this phase ships without the AI assistant</td>
 </tr>
 <tr>
 <td>3</td>
-<td><b>[payload-cms-skills](https://github.com/RamezHany/payload-cms-skills)</b></td>
+<td><b><a href="https://github.com/RamezHany/payload-cms-skills">payload-cms-skills</a></b></td>
 <td>A library of reusable skills that teach AI coding agents to build Payload CMS projects the production way — auth &amp; RBAC, SEO, forms, testing and deployment</td>
 <td>✅ Complete — audited, fixed and validated end to end</td>
 </tr>
