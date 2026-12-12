@@ -77,6 +77,12 @@ A project I follow with real interest — I contribute to it and take part in it
 <td>A library of reusable skills that teach AI coding agents to build Payload CMS projects the production way — auth &amp; RBAC, SEO, forms, testing and deployment</td>
 <td>✅ Complete — audited, fixed and validated end to end</td>
 </tr>
+<tr>
+<td>4</td>
+<td><b><a href="https://github.com/RamezHany/ai-local-bench">AI Local Bench</a></b></td>
+<td>Sequential local LLM &amp; System 1 benchmark dashboard for Ollama and LM Studio — live hardware telemetry, MCP sandboxes, and a hardware-fit finder</td>
+<td>🚀 v1.0.0 released — <a href="https://ramezhany.github.io/ai-local-bench/">live site</a></td>
+</tr>
 </table>
 
 ## Let's Connect
