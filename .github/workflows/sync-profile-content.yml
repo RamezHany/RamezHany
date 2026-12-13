@@ -34,7 +34,10 @@ jobs:
 
       - name: Copy shared profile files
         run: |
-          rsync -a --delete source/assets/ target/assets/
+          # Never delete extra target files here: site-only assets (favicon,
+          # social preview, robots.txt, sitemap.xml, llms.txt, 404.html, CSS)
+          # must survive a sync in both directions. Only add/update shared files.
+          rsync -a source/assets/ target/assets/
           cp source/README.md target/README.md
           cp source/google45b6d27c6a3e46fa.html target/google45b6d27c6a3e46fa.html
 
