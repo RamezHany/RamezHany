@@ -134,3 +134,7 @@ Building a product, a platform, or a personal brand that sells? Let's talk.
 - 🌐 Portfolio: [ramez-hany.com](https://ramez-hany.com)
 - 🏢 Company: [syn-code.com](https://syn-code.com)
 
+## License
+
+The content and code in this repository are licensed under the [MIT License](LICENSE).
+
