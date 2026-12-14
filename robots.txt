@@ -1,0 +1,20 @@
+# https://ramezhany.github.io/RamezHany/ — crawler policy
+# This is a duplicate of the canonical profile at https://ramezhany.github.io/.
+# Crawling is allowed, but the page itself carries noindex + a canonical link.
+User-agent: *
+Allow: /
+
+# Explicit allowances for AI and answer-engine crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://ramezhany.github.io/RamezHany/sitemap.xml

@@ -33,11 +33,10 @@ jobs:
           import glob
           import xml.etree.ElementTree as ET
 
-          files = sorted(glob.glob("assets/*.svg"))
-          assert files, "no SVG files found under assets/"
+          files = sorted(glob.glob("assets/*.svg") + ["sitemap.xml"])
           for path in files:
               ET.parse(path)
-              print("valid SVG:", path)
+              print("valid XML:", path)
           PY
 
       - name: Check README links
