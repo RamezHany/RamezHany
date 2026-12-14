@@ -32,7 +32,8 @@ jobs:
           repository: RamezHany/ramezhany.github.io
           ssh-key: ${{ secrets.SYNC_PAGES_DEPLOY_KEY }}
           path: target
-          persist-credentials: false
+          # Do not set persist-credentials: false here: it drops the SSH
+          # deploy-key configuration before the push step in this same job.
 
       - name: Copy shared profile files
         run: |
