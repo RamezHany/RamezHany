@@ -21,16 +21,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out this repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: source
+          persist-credentials: false
 
       - name: Check out the other profile repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: RamezHany/ramezhany.github.io
           ssh-key: ${{ secrets.SYNC_PAGES_DEPLOY_KEY }}
           path: target
+          persist-credentials: false
 
       - name: Copy shared profile files
         run: |
