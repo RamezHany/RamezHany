@@ -2,17 +2,32 @@ name: Update README stats
 
 on:
   schedule:
-    - cron: "0 10 * * *" # daily, 12:00 Egypt time (10:00 UTC)
+    # Daily at 10:00 UTC (12:00 Egypt winter / 13:00 Egypt summer).
+    # GitHub's scheduler is best-effort and may delay a run by several hours,
+    # so the public stats can be that stale. Use workflow_dispatch for an
+    # immediate refresh when fresh numbers matter.
+    - cron: "0 10 * * *"
   workflow_dispatch: # allow manual runs from the Actions tab
 
 permissions:
-  contents: write
+  contents: write # commit regenerated cards and the README proof line to this repo
+
+concurrency:
+  group: update-stats
+  cancel-in-progress: false
 
 jobs:
   update-stats:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true # needed for the push at the end of this job
+
+      - name: Rebase onto latest main before regenerating
+        run: |
+          git fetch origin main
+          git rebase origin/main
 
       - name: Regenerate stats and language cards
         env:
@@ -28,32 +43,8 @@ jobs:
             echo "No changes."
           else
             git commit -m "chore: refresh README stats cards"
-            git push
+            git push origin HEAD:main
           fi
-
-      - name: Check out ramezhany.github.io
-        uses: actions/checkout@v4
-        with:
-          repository: RamezHany/ramezhany.github.io
-          ssh-key: ${{ secrets.SYNC_PAGES_DEPLOY_KEY }}
-          path: pages
-
-      - name: Copy refreshed stats into ramezhany.github.io
-        run: |
-          cp assets/stats.svg pages/assets/stats.svg
-          cp assets/langs.svg pages/assets/langs.svg
-          cp README.md pages/README.md
-
-      - name: Push stats to ramezhany.github.io if different
-        working-directory: pages
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/stats.svg assets/langs.svg README.md
-          if git diff --cached --quiet; then
-            echo "ramezhany.github.io already has these stats."
-            exit 0
-          fi
-          git commit -m "chore: refresh README stats cards"
-          git pull --rebase origin main
-          git push origin HEAD:main
+# ramezhany.github.io is intentionally not touched here. Sync profile content
+# is the single writer to the Pages repo; it runs on every push to main that
+# changes README.md, assets/, or the site verification file.

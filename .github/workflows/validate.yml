@@ -1,0 +1,90 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check Python script syntax
+        run: python3 -m py_compile scripts/update_stats.py
+
+      - name: Validate generated SVGs as XML
+        run: |
+          python3 - <<'PY'
+          import glob
+          import xml.etree.ElementTree as ET
+
+          files = sorted(glob.glob("assets/*.svg"))
+          assert files, "no SVG files found under assets/"
+          for path in files:
+              ET.parse(path)
+              print("valid SVG:", path)
+          PY
+
+      - name: Check README links
+        run: |
+          python3 - <<'PY'
+          import re
+          import sys
+          import urllib.error
+          import urllib.request
+
+          readme = open("README.md", encoding="utf-8").read()
+          urls = sorted({u.rstrip(".,;`") for u in re.findall(r"https?://[^\s\"<>)]+", readme)})
+
+          # Known scripted-client blocks, not broken destinations:
+          # - LinkedIn answers 999 to non-browser clients.
+          # - GitHub /stargazers returns 404 to unauthenticated scripted clients.
+          def bot_blocked(url):
+              return "linkedin.com/" in url or "/stargazers" in url
+
+          def status(url):
+              req = urllib.request.Request(
+                  url,
+                  headers={"User-Agent": "Mozilla/5.0 (compatible; README-link-check/1.0)"},
+              )
+              for attempt in range(2):
+                  try:
+                      with urllib.request.urlopen(req, timeout=20) as response:
+                          return response.status
+                  except urllib.error.HTTPError as exc:
+                      if attempt == 1:
+                          return exc.code
+                  except Exception as exc:
+                      if attempt == 1:
+                          return f"error: {exc}"
+              return "unreachable"
+
+          failed = []
+          for url in urls:
+              if bot_blocked(url):
+                  print("bot-blocked (skipped):", url)
+                  continue
+              code = status(url)
+              if not (isinstance(code, int) and code < 400):
+                  failed.append((url, code))
+              else:
+                  print("ok", code, url)
+
+          if failed:
+              for url, code in failed:
+                  print(f"FAILED {code}: {url}", file=sys.stderr)
+              sys.exit(1)
+          print(f"checked {len(urls)} README URLs")
+          PY
