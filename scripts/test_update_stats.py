@@ -19,7 +19,7 @@ class ContributionsTests(unittest.TestCase):
         class Response(io.BytesIO):
             pass
 
-        html = b"<div>5,454</div><div>contributions</div><div>in 2026</div>"
+        html = b"<div>5,454\ncontributions\nin 2026</div>"
         with mock.patch.object(update_stats, "fetch", return_value=Response(html)):
             self.assertEqual(update_stats.contributions(2026), 5454)
 
