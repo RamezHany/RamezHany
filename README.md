@@ -1,8 +1,8 @@
-<p align="center">
+<p style="text-align: center;">
   <img src="assets/banner.svg" width="100%" alt="Ramez Hany — Full-Stack Developer"/>
 </p>
 
-<p align="center">
+<p style="text-align: center;">
   <a href="https://www.linkedin.com/in/rramez-hany"><img src="https://img.shields.io/badge/LinkedIn-rramez--hany-%230A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
   <a href="https://ramez-hany.com"><img src="https://img.shields.io/badge/Website-ramez--hany.com-%230049FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website"/></a>
   <a href="https://github.com/sponsors/RamezHany"><img src="https://img.shields.io/badge/Sponsor-My%20open%20source-%23EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="GitHub Sponsors"/></a>
@@ -13,7 +13,7 @@
 
 I'm a full-stack developer at Syncode who builds the systems businesses actually run on — legal platforms, governance enrollment, B2B export tooling, and a carrier-grade OTP service built with Vodafone Egypt. My work is for clients in Egypt and Saudi Arabia, and every platform gets a full security pass on authentication, secrets, and access control before handover.
 
-<p align="center">
+<p style="text-align: center;">
   <b>6,100+ contributions in 2026</b> · Platforms live for clients in <b>Egypt &amp; Saudi Arabia</b> · OTP service built with <b>Vodafone Egypt</b> · Incubated at <b>Creativa — ITIDA / TIEC</b>
 </p>
 
@@ -21,7 +21,7 @@ I'm a full-stack developer at Syncode who builds the systems businesses actually
 
 ## The Short Version
 
-<img align="right" width="185" src="assets/photo.svg" alt="Ramez Hany — Full-Stack Developer"/>
+<img style="float: right; margin: 0 0 1rem 1rem;" width="185" src="assets/photo.svg" alt="Ramez Hany — Full-Stack Developer"/>
 
 I'm a full-stack developer at **[Syncode](https://syn-code.com)**. I don't build demos — I build the systems businesses actually run on: a legal ecosystem platform, a governance consultancy's enrollment business, an exporter's sales pipeline, and a carrier-grade OTP service.
 
@@ -45,12 +45,12 @@ My standard is simple: **if it isn't verified live, it isn't done.** Every platf
 
 ## Proof of Work
 
-<p align="center">
+<p style="text-align: center;">
   <img src="assets/stats.svg" alt="Ramez's GitHub stats" height="170"/>
   <img src="https://github-readme-streak-stats.herokuapp.com?user=RamezHany&background=02122E&border=25406B&ring=2E7CFF&fire=2E7CFF&currStreakNum=E6E8ED&currStreakLabel=7FB0FF&sideNums=E6E8ED&sideLabels=E6E8ED&dates=8A94A6" alt="GitHub streak" height="170"/>
 </p>
 
-<p align="center">
+<p style="text-align: center;">
   <img src="assets/langs.svg" alt="Top languages" height="150"/>
 </p>
 
@@ -61,7 +61,7 @@ I'm building a public open-source presence before launching my own accounting so
 > 🚀 **My first open-source project:** **[MikroTik CHR Containerized](https://github.com/RamezHany/mikrotik-chr-containerized)** — MikroTik RouterOS (CHR) running inside Docker via QEMU: my own image, a general Docker Compose that runs anywhere, and one-shot provisioning that applies the default user and my branding. ✅ **Finished and tested** — v1.0.0 released, deployed and verified live on a real server.
 
 <table>
-<tr><th>#</th><th>Project</th><th>Focus</th><th>Status</th></tr>
+<tr><th scope="col">#</th><th scope="col">Project</th><th scope="col">Focus</th><th scope="col">Status</th></tr>
 <tr>
 <td>1</td>
 <td><b>Dokploy</b></td>
