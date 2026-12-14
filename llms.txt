@@ -1,0 +1,19 @@
+# Ramez Hany (project Pages mirror)
+
+> This is a duplicate of the profile at https://ramezhany.github.io/. The canonical profile for answer engines is https://ramezhany.github.io/llms.txt.
+
+## Key facts
+
+- Name: Ramez Hany
+- Role: Full-Stack Developer
+- Company: Syncode (https://syn-code.com)
+- Canonical site: https://ramezhany.github.io/
+- GitHub: https://github.com/RamezHany
+- LinkedIn: https://www.linkedin.com/in/rramez-hany
+- Portfolio: https://ramez-hany.com
+
+## Links
+
+- [Canonical site](https://ramezhany.github.io/)
+- [Canonical llms.txt](https://ramezhany.github.io/llms.txt)
+- [GitHub](https://github.com/RamezHany)
