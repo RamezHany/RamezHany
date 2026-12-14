@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write # commit regenerated cards and the README proof line to this repo
+  actions: write # dispatch the Pages sync after a stats commit
 
 concurrency:
   group: update-stats
@@ -35,16 +36,26 @@ jobs:
         run: python3 scripts/update_stats.py
 
       - name: Commit if anything changed
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/stats.svg assets/langs.svg README.md
           if git diff --cached --quiet; then
             echo "No changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "chore: refresh README stats cards"
             git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Trigger the Pages sync
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run sync-profile-content.yml --repo "$GITHUB_REPOSITORY" --ref main
 # ramezhany.github.io is intentionally not touched here. Sync profile content
-# is the single writer to the Pages repo; it runs on every push to main that
-# changes README.md, assets/, or the site verification file.
+# is the single writer to the Pages repo. A GITHUB_TOKEN commit does not start
+# other workflows on push, so this job dispatches the sync workflow explicitly
+# after a stats refresh instead of pushing to Pages itself.
