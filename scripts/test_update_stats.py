@@ -1,9 +1,26 @@
 """Regression tests for the stats generator's fail-loud behavior."""
 import io
 import unittest
+import urllib.error
 from unittest import mock
 
 import update_stats
+
+
+class FetchTests(unittest.TestCase):
+    def test_permanent_repo_errors_are_distinguished(self):
+        for code in (404, 451):
+            with self.subTest(code=code):
+                error = urllib.error.HTTPError("https://api.github.com/x", code, "gone", {}, None)
+                with mock.patch.object(update_stats.urllib.request, "urlopen", side_effect=error):
+                    with self.assertRaises(update_stats.UnavailableRepo):
+                        update_stats.fetch("https://api.github.com/x")
+
+    def test_other_client_errors_fail_loudly(self):
+        error = urllib.error.HTTPError("https://api.github.com/x", 400, "bad request", {}, None)
+        with mock.patch.object(update_stats.urllib.request, "urlopen", side_effect=error):
+            with self.assertRaisesRegex(RuntimeError, "HTTP 400"):
+                update_stats.fetch("https://api.github.com/x")
 
 
 class ContributionsTests(unittest.TestCase):

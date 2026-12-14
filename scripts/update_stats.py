@@ -25,6 +25,10 @@ LANG_COLORS = {
 RETRIES = 3
 
 
+class UnavailableRepo(RuntimeError):
+    """A per-repository endpoint is permanently gone (404 or 451)."""
+
+
 def fetch(url, accept="application/vnd.github+json"):
     """Return an open HTTP response, retrying transient failures with backoff."""
     headers = {"User-Agent": "Mozilla/5.0", "Accept": accept}
@@ -36,7 +40,9 @@ def fetch(url, accept="application/vnd.github+json"):
         try:
             return urllib.request.urlopen(req, timeout=30)
         except urllib.error.HTTPError as exc:
-            # Retry rate limits and server errors, but not client errors.
+            if exc.code in (404, 451):
+                raise UnavailableRepo(f"HTTP {exc.code} fetching {url}") from exc
+            # Retry rate limits and server errors, but not other client errors.
             if 400 <= exc.code < 500 and exc.code != 429:
                 raise RuntimeError(f"HTTP {exc.code} fetching {url}") from exc
             if attempt == RETRIES:
@@ -135,6 +141,9 @@ def main():
     for repo in repos:
         try:
             agg.update(json.load(fetch(repo["languages_url"])))
+        except UnavailableRepo as exc:
+            # The repo is gone or taken down: log it, but do not block stats.
+            print(f"skipping unavailable repository {repo['full_name']}: {exc}")
         except Exception as exc:
             failures.append(f"{repo['full_name']}: {exc}")
     if failures:
