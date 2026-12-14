@@ -6,7 +6,12 @@
   <a href="https://www.linkedin.com/in/rramez-hany"><img src="https://img.shields.io/badge/LinkedIn-rramez--hany-%230A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
   <a href="https://ramez-hany.com"><img src="https://img.shields.io/badge/Website-ramez--hany.com-%230049FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website"/></a>
   <a href="https://github.com/sponsors/RamezHany"><img src="https://img.shields.io/badge/Sponsor-My%20open%20source-%23EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="GitHub Sponsors"/></a>
+  <a href="https://github.com/RamezHany/RamezHany/stargazers"><img src="https://img.shields.io/badge/Star-Me%20on%20GitHub-FFB000?style=for-the-badge&logo=github&logoColor=white" alt="Star Ramez Hany's profile repository"/></a>
 </p>
+
+# Ramez Hany — Full-Stack Developer
+
+I'm a full-stack developer at Syncode who builds the systems businesses actually run on — legal platforms, governance enrollment, B2B export tooling, and a carrier-grade OTP service built with Vodafone Egypt. My work is for clients in Egypt and Saudi Arabia, and every platform gets a full security pass on authentication, secrets, and access control before handover.
 
 <p align="center">
   <b>5,900+ contributions in 2026</b> · Platforms live for clients in <b>Egypt &amp; Saudi Arabia</b> · OTP service built with <b>Vodafone Egypt</b> · Incubated at <b>Creativa — ITIDA / TIEC</b>
@@ -23,7 +28,7 @@ I'm a full-stack developer at **[Syncode](https://syn-code.com)**. I don't build
 My standard is simple: **if it isn't verified live, it isn't done.** Every platform I deliver gets a full security pass — authentication, secrets, access control — before handover, not after the first incident.
 
 - 🚀 **Flagship:** Syncode OTP — secure one-time-password service, built with **Vodafone Egypt**
-- 🌱 **Building now:** [Feenak](https://feenk.app) — NFC cards that open a full digital profile with one tap
+- 🌱 **Building now:** Feenak — NFC cards that open a full digital profile with one tap
 - 🤝 **Open source:** on a public contribution ladder — currently inside **Dokploy**
 - 📚 **Not a straight path:** three years into **Mathematics at the Faculty of Education**, I walked away — I loved math, but I wasn't growing anymore. I switched to **Psychology at the Faculty of Arts**, Alexandria University, to understand people and how they think — and I teach: my content connects Holland Codes (RIASEC) with the Enneagram
 - 🎓 **NTI-certified:** completed the **MEAN Stack: Web Developer Career Accelerator** at the **National Telecommunication Institute (NTI)**
@@ -69,7 +74,7 @@ A project I follow with real interest — I contribute to it and take part in it
 <td>2</td>
 <td><b>Markdown Editor + Viewer + Mini Model (<a href="https://github.com/RamezHany/RMD">RMD</a>)</b></td>
 <td>One project: a cross-platform Markdown editor and viewer with a built-in mini model trained on Markdown that assists with design</td>
-<td>🚀 v0.2.2 released — this phase ships without the AI assistant</td>
+<td>🚀 v0.2.7 released — this phase ships without the AI assistant</td>
 </tr>
 <tr>
 <td>3</td>
@@ -81,9 +86,45 @@ A project I follow with real interest — I contribute to it and take part in it
 <td>4</td>
 <td><b><a href="https://github.com/RamezHany/ai-local-bench">AI Local Bench</a></b></td>
 <td>Sequential local LLM &amp; System 1 benchmark dashboard for Ollama and LM Studio — live hardware telemetry, MCP sandboxes, and a hardware-fit finder</td>
-<td>🚀 v1.0.0 released — <a href="https://ramezhany.github.io/ai-local-bench/">live site</a></td>
+<td>🚀 v1.1.0 released — <a href="https://ramezhany.github.io/ai-local-bench/">live site</a></td>
 </tr>
 </table>
+
+## FAQ
+
+**What does Ramez Hany build?**
+Production web platforms and services: a legal ecosystem platform, a governance consultancy's enrollment and payments system, a B2B exporter's catalog and quote system, and Syncode OTP — a carrier-grade one-time-password service built with Vodafone Egypt.
+
+**What is Syncode OTP?**
+A secure one-time-password service for businesses, built with Vodafone Egypt and run as a production service.
+
+**Which platforms are live in production?**
+LAWSUIT, IGCC, BerryNova, and Syncode OTP. The full list is in Selected Work above.
+
+**What does "verified live, or it isn't done" mean?**
+Every delivered platform gets a full security pass — authentication, secrets, and access control — before handover, not after a first incident.
+
+**What is Ramez Hany working on in open source?**
+A public contribution ladder: currently contributing to Dokploy, alongside RMD, payload-cms-skills, and AI Local Bench.
+
+**Where can I see current activity?**
+The GitHub stats and top-language cards above are regenerated from live GitHub data. This README is the source that syncs to the Pages site.
+
+## How do I…?
+
+- **…contact Ramez Hany about a project or collaboration?** Reach out on [LinkedIn](https://www.linkedin.com/in/rramez-hany) or through [ramez-hany.com](https://ramez-hany.com).
+- **…see what is live in production?** Open the Selected Work table above.
+- **…follow the open-source work?** Visit the [GitHub profile](https://github.com/RamezHany).
+- **…support the work?** Use the Sponsor or Star buttons at the top of this page.
+
+## Syncode OTP vs a generic SMS OTP service
+
+| | Syncode OTP | Generic SMS OTP service |
+|---|---|---|
+| Scope | Built with Vodafone Egypt as a production service | Off-the-shelf SMS code delivery |
+| Integration | Runs inside the business's own platform | Typically a standalone API |
+| Security | Part of a platform that gets an authentication, secrets, and access-control pass before handover | Depends on the provider |
+| Best for | Businesses that need OTP inside a larger system | Simple, standalone SMS verification |
 
 ## Let's Connect
 
