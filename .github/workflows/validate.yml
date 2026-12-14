@@ -22,7 +22,10 @@ jobs:
           persist-credentials: false
 
       - name: Check Python script syntax
-        run: python3 -m py_compile scripts/update_stats.py
+        run: python3 -m py_compile scripts/update_stats.py scripts/test_update_stats.py
+
+      - name: Run stats script regression tests
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
 
       - name: Validate generated SVGs as XML
         run: |

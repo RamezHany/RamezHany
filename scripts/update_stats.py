@@ -1,13 +1,18 @@
 """Regenerate assets/stats.svg and assets/langs.svg from live GitHub data.
 
-Runs in GitHub Actions (see .github/workflows/update-stats.yml) and locally.
+Runs in GitHub Actions (see .github/workflows/main.yml) and locally.
 Stdlib only. Uses GITHUB_TOKEN when available for higher API rate limits.
+Fails loudly: no output file is written unless every input was fetched and
+validated successfully.
 """
 import json
 import os
 import re
+import time
+import urllib.error
 import urllib.request
 from collections import Counter
+from datetime import date
 
 USER = "RamezHany"
 BG, BORDER, TITLE, TEXT, ACCENT, MUTED = "02122E", "25406B", "7FB0FF", "E6E8ED", "2E7CFF", "8A94A6"
@@ -17,15 +22,40 @@ LANG_COLORS = {
     "CSS": "563d7c", "Shell": "89e051", "Python": "3572A5", "PHP": "4F5D95",
     "C++": "f34b7d", "Java": "b07219", "Go": "00ADD8", "Rust": "dea584",
 }
+RETRIES = 3
 
 
 def fetch(url, accept="application/vnd.github+json"):
+    """Return an open HTTP response, retrying transient failures with backoff."""
     headers = {"User-Agent": "Mozilla/5.0", "Accept": accept}
     token = os.environ.get("GITHUB_TOKEN")
     if token and "api.github.com" in url:
         headers["Authorization"] = f"Bearer {token}"
-    req = urllib.request.Request(url, headers=headers)
-    return urllib.request.urlopen(req, timeout=30)
+    for attempt in range(1, RETRIES + 1):
+        req = urllib.request.Request(url, headers=headers)
+        try:
+            return urllib.request.urlopen(req, timeout=30)
+        except urllib.error.HTTPError as exc:
+            # Retry rate limits and server errors, but not client errors.
+            if 400 <= exc.code < 500 and exc.code != 429:
+                raise RuntimeError(f"HTTP {exc.code} fetching {url}") from exc
+            if attempt == RETRIES:
+                raise RuntimeError(f"HTTP {exc.code} fetching {url} after {RETRIES} attempts") from exc
+            print(f"fetch failed ({exc.code}), retry {attempt}/{RETRIES - 1}: {url}")
+        except urllib.error.URLError as exc:
+            if attempt == RETRIES:
+                raise RuntimeError(f"cannot fetch {url}: {exc.reason}") from exc
+            print(f"fetch error, retry {attempt}/{RETRIES - 1}: {url} ({exc.reason})")
+        time.sleep(2 ** (attempt - 1))
+    raise RuntimeError(f"cannot fetch {url}")
+
+
+def parse_count(raw, label):
+    """Validate a scraped/API count before it can reach a public file."""
+    value = int(str(raw).replace(",", ""))
+    if value <= 0:
+        raise ValueError(f"{label} is not plausible: {value}")
+    return value
 
 
 def contributions(year):
@@ -34,39 +64,22 @@ def contributions(year):
         "text/html",
     ).read().decode("utf-8", "ignore")
     m = re.search(r"([\d,]+)\s+contributions?\s+in\s+" + str(year), html)
-    return m.group(1) if m else "0"
+    if not m:
+        raise RuntimeError(f"could not parse the {year} contribution count from GitHub HTML")
+    return parse_count(m.group(1), f"contributions in {year}")
 
 
-def main():
-    from datetime import date
+def card_open(w, h):
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none">'
+        f'<rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="6" fill="#{BG}" stroke="#{BORDER}"/>'
+    )
 
-    year = date.today().year
-    user = json.load(fetch(f"https://api.github.com/users/{USER}"))
-    repos = json.load(fetch(f"https://api.github.com/users/{USER}/repos?per_page=100&type=owner"))
-    commits = json.load(fetch(f"https://api.github.com/search/commits?q=author:{USER}"))["total_count"]
 
-    agg = Counter()
-    for r in repos:
-        try:
-            agg.update(json.load(fetch(r["languages_url"])))
-        except Exception:
-            pass
-    total = sum(agg.values()) or 1
-    langs = [(name, round(b / total * 100, 1)) for name, b in agg.most_common(5)]
-    rest = round(100 - sum(p for _, p in langs), 1)
-    if rest > 0:
-        langs.append(("Other", rest))
-
-    def card_open(w, h):
-        return (
-            f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none">'
-            f'<rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="6" fill="#{BG}" stroke="#{BORDER}"/>'
-        )
-
-    # ---- stats card ----
+def build_stats_card(year, current, previous, commits, user):
     rows = [
-        (f"Contributions in {year}", contributions(year), True),
-        (f"Contributions in {year - 1}", contributions(year - 1), False),
+        (f"Contributions in {year}", f"{current:,}", True),
+        (f"Contributions in {year - 1}", f"{previous:,}", False),
         ("Total Commits", f"{commits:,}", False),
         ("Public Repositories", str(user["public_repos"]), False),
         ("On GitHub Since", user["created_at"][:4], False),
@@ -81,10 +94,10 @@ def main():
         s.append(f'<text x="470" y="{y}" font-family="{FONT}" font-size="13" font-weight="700" fill="#{color}" text-anchor="end">{val}</text>')
         y += 26
     s.append("</svg>")
-    os.makedirs("assets", exist_ok=True)
-    open("assets/stats.svg", "w").write("".join(s))
+    return "".join(s), rows
 
-    # ---- languages card ----
+
+def build_langs_card(langs):
     s = [card_open(495, 185)]
     s.append(f'<text x="25" y="32" font-family="{FONT}" font-size="16" font-weight="600" fill="#{TITLE}">Most Used Languages</text>')
     bar_x, bar_w, bar_y = 25, 445, 52
@@ -102,18 +115,58 @@ def main():
         s.append(f'<text x="{lx+16}" y="{yy}" font-family="{FONT}" font-size="12.5" fill="#{TEXT}">{name}</text>')
         s.append(f'<text x="{lx+150}" y="{yy}" font-family="{FONT}" font-size="12.5" fill="#{MUTED}">{pct}%</text>')
     s.append("</svg>")
-    open("assets/langs.svg", "w").write("".join(s))
-    # ---- README proof line: keep the top contributions figure fresh ----
-    total = int(contributions(year).replace(",", ""))
-    floored = f"{total // 100 * 100:,}"
-    readme = open("README.md").read()
+    return "".join(s)
+
+
+def main():
+    year = date.today().year
+    user = json.load(fetch(f"https://api.github.com/users/{USER}"))
+    repos = json.load(fetch(f"https://api.github.com/users/{USER}/repos?per_page=100&type=owner"))
+    commits = parse_count(
+        json.load(fetch(f"https://api.github.com/search/commits?q=author:{USER}"))["total_count"],
+        "total commits",
+    )
+    parse_count(user["public_repos"], "public repositories")
+    current = contributions(year)
+    previous = contributions(year - 1)
+
+    agg = Counter()
+    failures = []
+    for repo in repos:
+        try:
+            agg.update(json.load(fetch(repo["languages_url"])))
+        except Exception as exc:
+            failures.append(f"{repo['full_name']}: {exc}")
+    if failures:
+        raise RuntimeError("language API failures:\n  " + "\n  ".join(failures))
+
+    total = sum(agg.values()) or 1
+    langs = [(name, round(b / total * 100, 1)) for name, b in agg.most_common(5)]
+    rest = round(100 - sum(p for _, p in langs), 1)
+    if rest > 0:
+        langs.append(("Other", rest))
+
+    # Build everything before writing: a failure must never leave partial output.
+    stats_svg, rows = build_stats_card(year, current, previous, commits, user)
+    langs_svg = build_langs_card(langs)
+    floored = f"{current // 100 * 100:,}"
+    readme_path = "README.md"
+    with open(readme_path, encoding="utf-8") as fh:
+        readme = fh.read()
     updated = re.sub(
         r"<b>[\d,]+\+ contributions in \d{4}</b>",
         f"<b>{floored}+ contributions in {year}</b>",
         readme,
     )
+
+    os.makedirs("assets", exist_ok=True)
+    with open("assets/stats.svg", "w", encoding="utf-8") as fh:
+        fh.write(stats_svg)
+    with open("assets/langs.svg", "w", encoding="utf-8") as fh:
+        fh.write(langs_svg)
     if updated != readme:
-        open("README.md", "w").write(updated)
+        with open(readme_path, "w", encoding="utf-8") as fh:
+            fh.write(updated)
         print("proof line updated:", floored)
 
     print("cards regenerated:", rows[0], "| langs:", langs)
