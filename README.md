@@ -14,7 +14,7 @@
 I'm a full-stack developer at Syncode who builds the systems businesses actually run on — legal platforms, governance enrollment, B2B export tooling, and a carrier-grade OTP service built with Vodafone Egypt. My work is for clients in Egypt and Saudi Arabia, and every platform gets a full security pass on authentication, secrets, and access control before handover.
 
 <p align="center">
-  <b>5,900+ contributions in 2026</b> · Platforms live for clients in <b>Egypt &amp; Saudi Arabia</b> · OTP service built with <b>Vodafone Egypt</b> · Incubated at <b>Creativa — ITIDA / TIEC</b>
+  <b>6,000+ contributions in 2026</b> · Platforms live for clients in <b>Egypt &amp; Saudi Arabia</b> · OTP service built with <b>Vodafone Egypt</b> · Incubated at <b>Creativa — ITIDA / TIEC</b>
 </p>
 
 ---
