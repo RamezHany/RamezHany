@@ -121,12 +121,12 @@ Building my own projects: MikroTik CHR Containerized, RMD, payload-cms-skills, A
 **Where can I see current activity?**
 The GitHub stats and top-language cards above are regenerated from live GitHub data. This README is the source that syncs to the Pages site.
 
-## How do I…?
+## FAQ
 
-- **…contact Ramez Hany about a project or collaboration?** Reach out on [LinkedIn](https://www.linkedin.com/in/rramez-hany) or through [ramez-hany.com](https://ramez-hany.com).
-- **…see what is live in production?** Open the Selected Work table above.
-- **…follow the open-source work?** Visit the [GitHub profile](https://github.com/RamezHany).
-- **…support the work?** Use the Sponsor or Star buttons at the top of this page.
+- **How do I contact Ramez Hany about a project or collaboration?** Reach out on [LinkedIn](https://www.linkedin.com/in/rramez-hany) or through [ramez-hany.com](https://ramez-hany.com).
+- **How do I see what is live in production?** Open the Selected Work table above.
+- **How do I follow the open-source work?** Visit the [GitHub profile](https://github.com/RamezHany).
+- **How do I support the work?** Use the Sponsor or Star buttons at the top of this page.
 
 ## Let's Connect
 
