@@ -1,3 +1,4 @@
+<!-- markdownlint-disable MD013 MD033 MD041 -->
 <p align="center">
   <img src="assets/banner.svg" width="100%" alt="Ramez Hany — Full-Stack Developer"/>
 </p>
@@ -6,7 +7,7 @@
   <a href="https://www.linkedin.com/in/rramez-hany"><img src="https://img.shields.io/badge/LinkedIn-rramez--hany-%230A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
   <a href="https://ramez-hany.com"><img src="https://img.shields.io/badge/Website-ramez--hany.com-%230049FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website"/></a>
   <a href="https://github.com/sponsors/RamezHany"><img src="https://img.shields.io/badge/Sponsor-%23EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="GitHub Sponsors"/></a>
-  <a href="https://github.com/RamezHany/RamezHany/stargazers"><img src="https://img.shields.io/badge/Star-Me%20on%20GitHub-FFB000?style=for-the-badge&logo=github&logoColor=white" alt="Star Ramez Hany's profile repository"/></a>
+  <a href="https://github.com/RamezHany/RamezHany"><img src="https://img.shields.io/badge/Star-Me%20on%20GitHub-FFB000?style=for-the-badge&logo=github&logoColor=white" alt="Star Ramez Hany's profile repository"/></a>
 </p>
 
 # Ramez Hany — Full-Stack Developer
@@ -45,7 +46,7 @@ My standard is simple: **if it isn't verified live, it isn't done.** Every platf
 
 <p align="center">
   <img src="assets/stats.svg" alt="Ramez's GitHub stats" height="170"/>
-  <img src="https://github-readme-streak-stats.herokuapp.com?user=RamezHany&background=02122E&border=25406B&ring=2E7CFF&fire=2E7CFF&currStreakNum=E6E8ED&currStreakLabel=7FB0FF&sideNums=E6E8ED&sideLabels=E6E8ED&dates=8A94A6" alt="GitHub streak" height="170"/>
+  <img src="https://github-readme-streak-stats.herokuapp.com?user=RamezHany&amp;background=02122E&amp;border=25406B&amp;ring=2E7CFF&amp;fire=2E7CFF&amp;currStreakNum=E6E8ED&amp;currStreakLabel=7FB0FF&amp;sideNums=E6E8ED&amp;sideLabels=E6E8ED&amp;dates=8A94A6" alt="GitHub streak" height="170"/>
 </p>
 
 <p align="center">
@@ -138,4 +139,3 @@ Building a product, a platform, or a personal brand that sells? Let's talk.
 ## License
 
 The content and code in this repository are licensed under the [MIT License](LICENSE).
-
