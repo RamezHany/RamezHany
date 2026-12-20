@@ -28,7 +28,7 @@ My standard is simple: **if it isn't verified live, it isn't done.** Every platf
 
 - 🚀 **Flagship:** Syncode OTP — secure one-time-password service for businesses
 - 🌱 **Building now:** Feenak — NFC cards that open a full digital profile with one tap
-- 🤝 **Open source:** my own projects — MikroTik CHR Containerized, RMD, payload-cms-skills, AI Local Bench, motion-commons and merch-designer-components; I also contribute upstream to Dokploy
+- 🤝 **Open source:** my own projects — MikroTik CHR Containerized, RMD, payload-cms-skills, AI Local Bench, motion-commons and merch-designer-components; I also contribute upstream to Dokploy, where 150+ of my template contributions have been merged
 - 📚 **Not a straight path:** three years into **Mathematics at the Faculty of Education**, I walked away — I loved math, but I wasn't growing anymore. I switched to **Psychology at the Faculty of Arts**, Alexandria University, to understand people and how they think — and I teach: my content connects Holland Codes (RIASEC) with the Enneagram
 - 🎓 **NTI-certified:** completed the **MEAN Stack: Web Developer Career Accelerator** at the **National Telecommunication Institute (NTI)**
 - 💬 **9,000+ followers** on LinkedIn read my breakdowns of building software properly
@@ -99,7 +99,7 @@ I'm building a public open-source presence before launching my own accounting so
 </tr>
 </table>
 
-I also contribute upstream to Dokploy.
+I also contribute upstream to Dokploy, where **150+ of my template contributions have been merged** — every one built, deployed and verified live on my own Dokploy instance before submission.
 
 ## FAQ
 
@@ -116,7 +116,7 @@ LAWSUIT, IGCC, BerryNova, and Syncode OTP. The full list is in Selected Work abo
 Every delivered platform gets a full security pass — authentication, secrets, and access control — before handover, not after a first incident.
 
 **What is Ramez Hany working on in open source?**
-Building my own projects: MikroTik CHR Containerized, RMD, payload-cms-skills, AI Local Bench, motion-commons and merch-designer-components. I also contribute upstream to Dokploy.
+Building my own projects: MikroTik CHR Containerized, RMD, payload-cms-skills, AI Local Bench, motion-commons and merch-designer-components. I also contribute upstream to Dokploy, where 150+ of my template contributions have been merged.
 
 **Where can I see current activity?**
 The GitHub stats and top-language cards above are regenerated from live GitHub data. This README is the source that syncs to the Pages site.
