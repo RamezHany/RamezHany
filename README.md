@@ -57,7 +57,7 @@ My standard is simple: **if it isn't verified live, it isn't done.** Every platf
 
 I'm building a public open-source presence before launching my own accounting software — one project at a time, finishing each stage before I start the next.
 
-> 🚀 **First open-source project:** **[MikroTik CHR Containerized](https://github.com/RamezHany/Mikrotik-CHR-Containerized)** — MikroTik RouterOS (CHR) in Docker via QEMU with one-shot provisioning. ✅ **Finished and tested** — v1.0.0, deployed and verified live on a real server. 📦 <!-- mikrotik-downloads:start -->**410 total downloads** (272 [Docker Hub](https://hub.docker.com/r/ramezhany1/mikrotik-chr-containerized) pulls + 138 [GHCR](https://github.com/RamezHany/Mikrotik-CHR-Containerized/pkgs/container/mikrotik-chr-containerized) downloads)<!-- mikrotik-downloads:end --> and counting (updated daily).
+> 🚀 **First open-source project:** **[MikroTik CHR Containerized](https://github.com/RamezHany/Mikrotik-CHR-Containerized)** — MikroTik RouterOS (CHR) in Docker via QEMU with one-shot provisioning. ✅ **Finished and tested** — v1.0.0, deployed and verified live on a real server. 📦 <!-- mikrotik-downloads:start -->**410 total downloads** across [Docker Hub](https://hub.docker.com/r/ramezhany1/mikrotik-chr-containerized) and [GHCR](https://github.com/RamezHany/Mikrotik-CHR-Containerized/pkgs/container/mikrotik-chr-containerized) combined<!-- mikrotik-downloads:end --> and counting (updated daily).
 
 <table>
 <tr><th scope="col">#</th><th scope="col">Project</th><th scope="col">Focus</th><th scope="col">Status</th></tr>
