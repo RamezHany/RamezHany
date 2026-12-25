@@ -147,13 +147,13 @@ def mikrotik_downloads(readme):
         if docker <= 0 or ghcr <= 0:
             raise ValueError(f"implausible counts docker={docker} ghcr={ghcr}")
         total = docker + ghcr
-        existing = re.search(r"\*\*([\d,]+) total downloads\*\*", readme)
+        existing = re.search(r"<b>([\d,]+) total downloads</b>", readme)
         if existing and int(existing.group(1).replace(",", "")) > total:
             raise RuntimeError(f"new total {total} below published {existing.group(1)}")
         line = (
-            f"**{total:,} total downloads** across "
-            f"[Docker Hub](https://hub.docker.com/r/ramezhany1/mikrotik-chr-containerized) and "
-            f"[GHCR](https://github.com/RamezHany/Mikrotik-CHR-Containerized/pkgs/container/mikrotik-chr-containerized) combined"
+            f"<b>{total:,} total downloads</b> across "
+            f'<a href="https://hub.docker.com/r/ramezhany1/mikrotik-chr-containerized">Docker Hub</a> and '
+            f'<a href="https://github.com/RamezHany/Mikrotik-CHR-Containerized/pkgs/container/mikrotik-chr-containerized">GHCR</a> combined'
         )
         updated, n = re.subn(
             r"(<!-- mikrotik-downloads:start -->).*?(<!-- mikrotik-downloads:end -->)",

@@ -17,7 +17,7 @@ MARKER = re.compile(
     r"(<!-- mikrotik-downloads:start -->).*?(<!-- mikrotik-downloads:end -->)",
     re.DOTALL,
 )
-TOTAL_RE = re.compile(r"\*\*([\d,]+) total downloads\*\*")
+TOTAL_RE = re.compile(r"<b>([\d,]+) total downloads</b>")
 
 
 def fetch(url):
@@ -47,9 +47,9 @@ def ghcr_downloads():
 def render(docker, ghcr):
     total = docker + ghcr
     return (
-        f"**{total:,} total downloads** across "
-        f"[Docker Hub](https://hub.docker.com/r/ramezhany1/mikrotik-chr-containerized) and "
-        f"[GHCR](https://github.com/RamezHany/Mikrotik-CHR-Containerized/pkgs/container/mikrotik-chr-containerized) combined"
+        f"<b>{total:,} total downloads</b> across "
+        f'<a href="https://hub.docker.com/r/ramezhany1/mikrotik-chr-containerized">Docker Hub</a> and '
+        f'<a href="https://github.com/RamezHany/Mikrotik-CHR-Containerized/pkgs/container/mikrotik-chr-containerized">GHCR</a> combined'
     )
 
 
