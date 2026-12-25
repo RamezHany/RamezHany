@@ -153,7 +153,7 @@ def mikrotik_downloads(readme):
         line = (
             f"<b>{total:,} total downloads</b> across "
             f'<a href="https://hub.docker.com/r/ramezhany1/mikrotik-chr-containerized">Docker Hub</a> and '
-            f'<a href="https://github.com/RamezHany/Mikrotik-CHR-Containerized/pkgs/container/mikrotik-chr-containerized">GHCR</a> combined'
+            f'<a href="https://github.com/RamezHany/Mikrotik-CHR-Containerized/pkgs/container/mikrotik-chr-containerized">GHCR</a>'
         )
         updated, n = re.subn(
             r"(<!-- mikrotik-downloads:start -->).*?(<!-- mikrotik-downloads:end -->)",
