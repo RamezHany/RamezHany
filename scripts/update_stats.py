@@ -124,6 +124,49 @@ def build_langs_card(langs):
     return "".join(s)
 
 
+
+def mikrotik_downloads(readme):
+    """Refresh the MikroTik CHR total-download marker in the README.
+
+    Total = Docker Hub pulls (public API) + GHCR total downloads (public
+    package page; GitHub has no public API for package download counts).
+    On any failure the published number is kept and a warning is printed,
+    so a registry hiccup never blocks the stats cards.
+    """
+    try:
+        docker = int(json.load(fetch(
+            "https://hub.docker.com/v2/repositories/ramezhany1/mikrotik-chr-containerized/",
+            "application/json"))["pull_count"])
+        html = fetch(
+            "https://github.com/RamezHany/Mikrotik-CHR-Containerized/pkgs/container/mikrotik-chr-containerized",
+            "text/html").read().decode("utf-8", "ignore")
+        m = re.search(r'Total downloads</span>\s*<h3 title="([\d,]+)"', html)
+        if not m:
+            raise RuntimeError("could not parse GHCR total downloads")
+        ghcr = int(m.group(1).replace(",", ""))
+        if docker <= 0 or ghcr <= 0:
+            raise ValueError(f"implausible counts docker={docker} ghcr={ghcr}")
+        total = docker + ghcr
+        existing = re.search(r"\*\*([\d,]+) total downloads\*\*", readme)
+        if existing and int(existing.group(1).replace(",", "")) > total:
+            raise RuntimeError(f"new total {total} below published {existing.group(1)}")
+        line = (
+            f"**{total:,} total downloads** "
+            f"({docker:,} [Docker Hub](https://hub.docker.com/r/ramezhany1/mikrotik-chr-containerized) pulls + "
+            f"{ghcr:,} [GHCR](https://github.com/RamezHany/Mikrotik-CHR-Containerized/pkgs/container/mikrotik-chr-containerized) downloads)"
+        )
+        updated, n = re.subn(
+            r"(<!-- mikrotik-downloads:start -->).*?(<!-- mikrotik-downloads:end -->)",
+            rf"\g<1>{line}\g<2>", readme, flags=re.DOTALL)
+        if n != 1:
+            raise RuntimeError("mikrotik-downloads markers not found in README")
+        print(f"mikrotik downloads: docker={docker} ghcr={ghcr} total={total}")
+        return updated
+    except Exception as exc:
+        print(f"WARNING: mikrotik download count not refreshed: {exc}")
+        return readme
+
+
 def main():
     year = date.today().year
     user = json.load(fetch(f"https://api.github.com/users/{USER}"))
@@ -167,6 +210,7 @@ def main():
         f"<b>{floored}+ contributions in {year}</b>",
         readme,
     )
+    updated = mikrotik_downloads(updated)
 
     os.makedirs("assets", exist_ok=True)
     with open("assets/stats.svg", "w", encoding="utf-8") as fh:
