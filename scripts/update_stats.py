@@ -151,16 +151,16 @@ def mikrotik_downloads(readme):
         if existing and int(existing.group(1).replace(",", "")) > total:
             raise RuntimeError(f"new total {total} below published {existing.group(1)}")
         line = (
-            f"**{total:,} total downloads** "
-            f"({docker:,} [Docker Hub](https://hub.docker.com/r/ramezhany1/mikrotik-chr-containerized) pulls + "
-            f"{ghcr:,} [GHCR](https://github.com/RamezHany/Mikrotik-CHR-Containerized/pkgs/container/mikrotik-chr-containerized) downloads)"
+            f"**{total:,} total downloads** across "
+            f"[Docker Hub](https://hub.docker.com/r/ramezhany1/mikrotik-chr-containerized) and "
+            f"[GHCR](https://github.com/RamezHany/Mikrotik-CHR-Containerized/pkgs/container/mikrotik-chr-containerized) combined"
         )
         updated, n = re.subn(
             r"(<!-- mikrotik-downloads:start -->).*?(<!-- mikrotik-downloads:end -->)",
             rf"\g<1>{line}\g<2>", readme, flags=re.DOTALL)
         if n != 1:
             raise RuntimeError("mikrotik-downloads markers not found in README")
-        print(f"mikrotik downloads: docker={docker} ghcr={ghcr} total={total}")
+        print(f"mikrotik downloads: total={total}")
         return updated
     except Exception as exc:
         print(f"WARNING: mikrotik download count not refreshed: {exc}")
