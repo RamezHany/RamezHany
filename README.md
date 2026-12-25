@@ -123,7 +123,6 @@ The GitHub stats and top-language cards above are regenerated from live GitHub d
 
 - **How do I contact Ramez Hany about a project or collaboration?** Reach out on [LinkedIn](https://www.linkedin.com/in/rramez-hany) or through [ramez-hany.com](https://ramez-hany.com).
 - **How do I see what is live in production?** Open the Selected Work table above.
-- **How do I follow the open-source work?** Visit the [GitHub profile](https://github.com/RamezHany).
 - **How do I support the work?** Use the Sponsor or Star buttons at the top of this page.
 
 ## Let's Connect
