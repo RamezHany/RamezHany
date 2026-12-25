@@ -63,7 +63,7 @@ I'm building a public open-source presence before launching my own accounting so
 <td>1</td>
 <td><b><a href="https://github.com/RamezHany/Mikrotik-CHR-Containerized">MikroTik CHR Containerized</a></b></td>
 <td>MikroTik RouterOS (CHR) in Docker via QEMU — a vanilla official image with user and branding provisioning applied after deploy.</td>
-<td>🚀 v1.0.0 released — deployed and verified live on Dokploy · 📦 <!-- mikrotik-downloads:start --><b>410 total downloads</b> across <a href="https://hub.docker.com/r/ramezhany1/mikrotik-chr-containerized">Docker Hub</a> and <a href="https://github.com/RamezHany/Mikrotik-CHR-Containerized/pkgs/container/mikrotik-chr-containerized">GHCR</a> combined<!-- mikrotik-downloads:end --> and counting</td>
+<td>🚀 v1.0.0 released · 📦 <!-- mikrotik-downloads:start --><b>410 total downloads</b> across <a href="https://hub.docker.com/r/ramezhany1/mikrotik-chr-containerized">Docker Hub</a> and <a href="https://github.com/RamezHany/Mikrotik-CHR-Containerized/pkgs/container/mikrotik-chr-containerized">GHCR</a> combined<!-- mikrotik-downloads:end --> and counting</td>
 </tr>
 <tr>
 <td>2</td>
