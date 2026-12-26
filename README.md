@@ -15,7 +15,7 @@
 I'm a full-stack developer at Syncode who builds the systems businesses actually run on — legal platforms, governance enrollment and B2B export tooling.
 
 <p align="center">
-  <b>6,400+ contributions in 2026</b> · Platforms live for clients in <b>Egypt &amp; Saudi Arabia</b> · Incubated at <b>Creativa — ITIDA / TIEC</b>
+  <b>6,500+ contributions in 2026</b> · Platforms live for clients in <b>Egypt &amp; Saudi Arabia</b> · Incubated at <b>Creativa — ITIDA / TIEC</b>
 </p>
 
 ---
@@ -63,7 +63,7 @@ I'm building a public open-source presence before launching my own accounting so
 <td>1</td>
 <td><b><a href="https://github.com/RamezHany/Mikrotik-CHR-Containerized">MikroTik CHR Containerized</a></b></td>
 <td>MikroTik RouterOS (CHR) in Docker via QEMU — a vanilla official image with user and branding provisioning applied after deploy.</td>
-<td>🚀 v1.0.0 released · 📦 <!-- mikrotik-downloads:start --><b>410 total downloads</b> across <a href="https://hub.docker.com/r/ramezhany1/mikrotik-chr-containerized">Docker Hub</a> and <a href="https://github.com/RamezHany/Mikrotik-CHR-Containerized/pkgs/container/mikrotik-chr-containerized">GHCR</a><!-- mikrotik-downloads:end --></td>
+<td>🚀 v1.0.0 released · 📦 <!-- mikrotik-downloads:start --><b>420 total downloads</b> across <a href="https://hub.docker.com/r/ramezhany1/mikrotik-chr-containerized">Docker Hub</a> and <a href="https://github.com/RamezHany/Mikrotik-CHR-Containerized/pkgs/container/mikrotik-chr-containerized">GHCR</a><!-- mikrotik-downloads:end --></td>
 </tr>
 <tr>
 <td>2</td>
