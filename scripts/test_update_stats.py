@@ -52,5 +52,33 @@ class ParseCountTests(unittest.TestCase):
         self.assertEqual(update_stats.parse_count("6,097", "test count"), 6097)
 
 
+class AuthoredLanguagesTests(unittest.TestCase):
+    def test_only_added_lines_count_by_language(self):
+        commit = {"parents": [{"sha": "a"}], "files": [
+            {"filename": "src/x.ts", "additions": 2,
+             "patch": "@@ -1 +1,2 @@\n const a = 1;\n+const b = 2;\n+const c = 3;\n-const d = 4;"},
+            {"filename": "blueprints/x/meta.json", "additions": 9,
+             "patch": "+{\"name\": \"x\"}"},
+            {"filename": "src/y.cpp", "additions": 1, "patch": "+int main() {}"},
+        ]}
+        agg = update_stats.authored_commit_languages(commit)
+        self.assertEqual(agg["TypeScript"], len("const b = 2;") + 1 + len("const c = 3;") + 1)
+        self.assertEqual(agg["C++"], len("int main() {}") + 1)
+        self.assertNotIn("JSON", agg)
+
+    def test_merge_commits_and_generated_files_are_skipped(self):
+        merge = {"parents": [{"sha": "a"}, {"sha": "b"}], "files": [
+            {"filename": "x.ts", "additions": 1, "patch": "+x"}]}
+        self.assertEqual(update_stats.authored_commit_languages(merge), {})
+        self.assertIsNone(update_stats.file_language("dist/app.min.js"))
+        self.assertIsNone(update_stats.file_language("node_modules/x/index.js"))
+        self.assertEqual(update_stats.file_language("Dockerfile"), "Dockerfile")
+
+    def test_missing_patch_falls_back_to_line_estimate(self):
+        commit = {"parents": [{"sha": "a"}], "files": [
+            {"filename": "x.py", "additions": 3}]}
+        self.assertEqual(update_stats.authored_commit_languages(commit)["Python"], 120)
+
+
 if __name__ == "__main__":
     unittest.main()

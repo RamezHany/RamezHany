@@ -22,6 +22,8 @@ LANG_COLORS = {
     "TypeScript": "3178c6", "JavaScript": "f1e05a", "HTML": "e34c26",
     "CSS": "563d7c", "Shell": "89e051", "Python": "3572A5", "PHP": "4F5D95",
     "C++": "f34b7d", "Java": "b07219", "Go": "00ADD8", "Rust": "dea584",
+    "SCSS": "c6538c", "Vue": "41b883", "Svelte": "ff3e00", "C#": "178600",
+    "Ruby": "701516", "Kotlin": "A97BFF", "Swift": "F05138", "C": "555555",
 }
 RETRIES = 3
 
@@ -80,43 +82,128 @@ def commit_is_users(commit):
     )
 
 
-def fork_is_worked_on(repo):
-    """True when USER has commits in this fork.
+EXTENSION_LANGUAGES = {
+    ".ts": "TypeScript", ".tsx": "TypeScript", ".mts": "TypeScript",
+    ".cts": "TypeScript", ".js": "JavaScript", ".jsx": "JavaScript",
+    ".mjs": "JavaScript", ".cjs": "JavaScript", ".py": "Python",
+    ".css": "CSS", ".scss": "SCSS", ".sass": "Sass", ".less": "Less",
+    ".html": "HTML", ".htm": "HTML", ".vue": "Vue", ".svelte": "Svelte",
+    ".php": "PHP", ".rb": "Ruby", ".go": "Go", ".rs": "Rust",
+    ".java": "Java", ".kt": "Kotlin", ".swift": "Swift",
+    ".c": "C", ".h": "C", ".cpp": "C++", ".cc": "C++", ".cxx": "C++",
+    ".hpp": "C++", ".cs": "C#", ".sh": "Shell", ".bash": "Shell",
+    ".zsh": "Shell", ".ps1": "PowerShell", ".sql": "SQL",
+    ".lua": "Lua", ".pl": "Perl", ".r": "R", ".dart": "Dart",
+    ".ex": "Elixir", ".exs": "Elixir", ".erl": "Erlang",
+    ".hs": "Haskell", ".ml": "OCaml", ".clj": "Clojure",
+    ".scala": "Scala", ".groovy": "Groovy", ".tf": "HCL",
+}
+# Data/prose/config formats (.json, .yaml, .md, .toml, ...) are excluded,
+# matching GitHub's own language statistics.
+SKIP_PATH_PARTS = ("/node_modules/", "/vendor/", "/dist/", "/build/", "/.next/")
 
-    Merged work shows up as authored commits on the default branch.
-    Unmerged work lives on feature branches: a branch counts only when it
-    carries commits ahead of the parent's default branch authored by USER,
-    so branches inherited untouched from the parent never qualify.
+
+def file_language(filename):
+    name = filename.rsplit("/", 1)[-1]
+    if name == "Dockerfile" or name.startswith("Dockerfile."):
+        return "Dockerfile"
+    if ".min." in name or name.endswith((".map", ".lock")):
+        return None
+    if any(part in f"/{filename}" for part in SKIP_PATH_PARTS):
+        return None
+    dot = name.rfind(".")
+    if dot <= 0:
+        return None
+    return EXTENSION_LANGUAGES.get(name[dot:].lower())
+
+
+def authored_commit_languages(commit):
+    """Bytes of code USER added in one commit, by language.
+
+    Counts the added lines of the patch (their UTF-8 length), so only code
+    he actually wrote counts -- never the rest of a fork. Merge commits are
+    skipped: their content already counts via the branch commits or the
+    squash commit that landed it. When GitHub omits the patch (very large
+    diff), added lines are estimated at 40 bytes each.
+    """
+    if len(commit.get("parents", [])) > 1:
+        return Counter()
+    agg = Counter()
+    for f in commit.get("files", []):
+        lang = file_language(f.get("filename", ""))
+        if not lang:
+            continue
+        patch = f.get("patch")
+        if patch:
+            added = sum(
+                len(line[1:].encode("utf-8")) + 1
+                for line in patch.splitlines()
+                if line.startswith("+") and not line.startswith("+++")
+            )
+        else:
+            added = f.get("additions", 0) * 40
+        if added:
+            agg[lang] += added
+    return agg
+
+
+def fork_authored_languages(repo):
+    """Languages from USER's own commits in a fork, and nothing else.
+
+    Merged work: authored commits on the parent's and the fork's default
+    branches (squash-merged PRs land on the parent; the fork may lag
+    behind it, and direct fork commits count too). Open work: authored
+    commits in his open
+    PRs against the parent repo. Counting open PRs instead of every fork
+    branch avoids double-counting a branch whose PR was squash-merged --
+    the branch commit and the squash commit carry the same diff.
     """
     full = repo["full_name"]
-    authored = fetch_json(
-        f"https://api.github.com/repos/{full}/commits?author={USER}&per_page=1"
-    )
-    if authored:
-        return True
-    parent = fetch_json(f"https://api.github.com/repos/{full}").get("parent")
-    if not parent:
-        return False
-    parent_full = parent["full_name"]
-    parent_heads = {
-        b["commit"]["sha"]
-        for b in fetch_all_pages(f"https://api.github.com/repos/{parent_full}/branches")
-    }
-    for branch in fetch_all_pages(f"https://api.github.com/repos/{full}/branches"):
-        if branch["commit"]["sha"] in parent_heads:
-            continue  # inherited branch, untouched in the fork
-        spec = urllib.parse.quote(
-            f"{parent['default_branch']}...{USER}:{branch['name']}", safe="/.:"
+    # sha -> repo to fetch the commit detail from (open-PR commits are
+    # fetched via the parent, where they are guaranteed to exist).
+    sources = {
+        c["sha"]: full
+        for c in fetch_all_pages(
+            f"https://api.github.com/repos/{full}/commits?author={USER}"
         )
-        try:
-            comparison = fetch_json(
-                f"https://api.github.com/repos/{parent_full}/compare/{spec}"
+        if commit_is_users(c)
+    }
+    parent = fetch_json(f"https://api.github.com/repos/{full}").get("parent")
+    if parent:
+        parent_full = parent["full_name"]
+        for c in fetch_all_pages(
+            f"https://api.github.com/repos/{parent_full}/commits?author={USER}"
+        ):
+            if commit_is_users(c):
+                sources.setdefault(c["sha"], parent_full)
+        query = urllib.parse.quote(
+            f"repo:{parent_full} type:pr state:open author:{USER}"
+        )
+        page = 1
+        while True:
+            search = fetch_json(
+                f"https://api.github.com/search/issues?q={query}"
+                f"&per_page=100&page={page}"
             )
-        except UnavailableRepo:
-            continue  # branch vanished or shares no history with the parent
-        if any(commit_is_users(c) for c in comparison.get("commits", [])):
-            return True
-    return False
+            items = search.get("items", [])
+            for item in items:
+                for c in fetch_all_pages(
+                    f"https://api.github.com/repos/{parent_full}"
+                    f"/pulls/{item['number']}/commits"
+                ):
+                    if commit_is_users(c):
+                        sources.setdefault(c["sha"], parent_full)
+            if len(items) < 100:
+                break
+            page += 1
+    agg = Counter()
+    for sha in sorted(sources):
+        detail = fetch_json(
+            f"https://api.github.com/repos/{sources[sha]}/commits/{sha}"
+        )
+        agg.update(authored_commit_languages(detail))
+    print(f"fork {full}: {len(sources)} authored commits, {dict(agg)}")
+    return agg
 
 
 def parse_count(raw, label):
@@ -242,16 +329,17 @@ def main():
     current = contributions(year)
     previous = contributions(year - 1)
 
-    # Languages cover his own repositories plus forks he actually committed
-    # to; a fork he never touched is excluded.
+    # Languages cover his own repositories in full, plus -- for forks --
+    # only the code from his own commits. A fork's upstream codebase never
+    # counts: writing a small C++ fix in a huge C++ repo is not 30% C++.
     agg = Counter()
     failures = []
     for repo in repos:
         try:
-            if repo["fork"] and not fork_is_worked_on(repo):
-                print(f"excluding untouched fork {repo['full_name']}")
-                continue
-            agg.update(json.load(fetch(repo["languages_url"])))
+            if repo["fork"]:
+                agg.update(fork_authored_languages(repo))
+            else:
+                agg.update(json.load(fetch(repo["languages_url"])))
         except UnavailableRepo as exc:
             # The repo is gone or taken down: log it, but do not block stats.
             print(f"skipping unavailable repository {repo['full_name']}: {exc}")
