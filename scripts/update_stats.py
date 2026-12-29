@@ -10,6 +10,7 @@ import os
 import re
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections import Counter
 from datetime import date
@@ -54,6 +55,68 @@ def fetch(url, accept="application/vnd.github+json"):
             print(f"fetch error, retry {attempt}/{RETRIES - 1}: {url} ({exc.reason})")
         time.sleep(2 ** (attempt - 1))
     raise RuntimeError(f"cannot fetch {url}")
+
+
+def fetch_json(url):
+    return json.load(fetch(url))
+
+
+def fetch_all_pages(url):
+    """Fetch every page of a list endpoint (100 items per page)."""
+    items, page = [], 1
+    while True:
+        sep = "&" if "?" in url else "?"
+        batch = fetch_json(f"{url}{sep}per_page=100&page={page}")
+        items.extend(batch)
+        if len(batch) < 100:
+            return items
+        page += 1
+
+
+def commit_is_users(commit):
+    return any(
+        (commit.get(role) or {}).get("login") == USER
+        for role in ("author", "committer")
+    )
+
+
+def fork_is_worked_on(repo):
+    """True when USER has commits in this fork.
+
+    Merged work shows up as authored commits on the default branch.
+    Unmerged work lives on feature branches: a branch counts only when it
+    carries commits ahead of the parent's default branch authored by USER,
+    so branches inherited untouched from the parent never qualify.
+    """
+    full = repo["full_name"]
+    authored = fetch_json(
+        f"https://api.github.com/repos/{full}/commits?author={USER}&per_page=1"
+    )
+    if authored:
+        return True
+    parent = fetch_json(f"https://api.github.com/repos/{full}").get("parent")
+    if not parent:
+        return False
+    parent_full = parent["full_name"]
+    parent_heads = {
+        b["commit"]["sha"]
+        for b in fetch_all_pages(f"https://api.github.com/repos/{parent_full}/branches")
+    }
+    for branch in fetch_all_pages(f"https://api.github.com/repos/{full}/branches"):
+        if branch["commit"]["sha"] in parent_heads:
+            continue  # inherited branch, untouched in the fork
+        spec = urllib.parse.quote(
+            f"{parent['default_branch']}...{USER}:{branch['name']}", safe="/.:"
+        )
+        try:
+            comparison = fetch_json(
+                f"https://api.github.com/repos/{parent_full}/compare/{spec}"
+            )
+        except UnavailableRepo:
+            continue  # branch vanished or shares no history with the parent
+        if any(commit_is_users(c) for c in comparison.get("commits", [])):
+            return True
+    return False
 
 
 def parse_count(raw, label):
@@ -179,10 +242,15 @@ def main():
     current = contributions(year)
     previous = contributions(year - 1)
 
+    # Languages cover his own repositories plus forks he actually committed
+    # to; a fork he never touched is excluded.
     agg = Counter()
     failures = []
     for repo in repos:
         try:
+            if repo["fork"] and not fork_is_worked_on(repo):
+                print(f"excluding untouched fork {repo['full_name']}")
+                continue
             agg.update(json.load(fetch(repo["languages_url"])))
         except UnavailableRepo as exc:
             # The repo is gone or taken down: log it, but do not block stats.
