@@ -222,7 +222,10 @@ def contributions(year):
     m = re.search(r"([\d,]+)\s+contributions?\s+in\s+" + str(year), html)
     if not m:
         raise RuntimeError(f"could not parse the {year} contribution count from GitHub HTML")
-    return parse_count(m.group(1), f"contributions in {year}")
+    value = int(m.group(1).replace(",", ""))
+    if value < 0:
+        raise ValueError(f"contributions in {year} is not plausible: {value}")
+    return value
 
 
 def card_open(w, h):
@@ -357,13 +360,16 @@ def main():
     # Build everything before writing: a failure must never leave partial output.
     stats_svg, rows = build_stats_card(year, current, previous, commits, user)
     langs_svg = build_langs_card(langs)
-    floored = f"{current // 100 * 100:,}"
+    # Owner rule: while the current year is under 2,000 contributions,
+    # the proof line shows the previous year and its count instead.
+    display_year, display_count = (year, current) if current >= 2000 else (year - 1, previous)
+    floored = f"{display_count // 100 * 100:,}"
     readme_path = "README.md"
     with open(readme_path, encoding="utf-8") as fh:
         readme = fh.read()
     updated = re.sub(
         r"<b>[\d,]+\+ contributions in \d{4}</b>",
-        f"<b>{floored}+ contributions in {year}</b>",
+        f"<b>{floored}+ contributions in {display_year}</b>",
         readme,
     )
     updated = mikrotik_downloads(updated)
