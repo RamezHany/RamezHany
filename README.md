@@ -15,7 +15,7 @@
 I'm a full-stack developer at Syncode who builds the systems businesses actually run on — legal platforms, governance enrollment and B2B export tooling.
 
 <p align="center">
-  <b>0+ contributions in 2027</b> · Platforms live for clients in <b>Egypt &amp; Saudi Arabia</b> · Incubated at <b>Creativa — ITIDA / TIEC</b>
+  <b>7,300+ contributions in 2026</b> · Platforms live for clients in <b>Egypt &amp; Saudi Arabia</b> · Incubated at <b>Creativa — ITIDA / TIEC</b>
 </p>
 
 ---
